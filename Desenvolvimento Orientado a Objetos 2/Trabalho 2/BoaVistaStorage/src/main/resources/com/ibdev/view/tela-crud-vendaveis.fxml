@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="1024" prefWidth="1440" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ibdev.boavistastorage.controller.TelaCRUDVendaveis">
+
+    <left>
+        <VBox prefWidth="260" spacing="26" style="-fx-background-color:#ffffff;">
+            <children>
+
+                <ImageView fitHeight="100" fitWidth="260.0">
+                    <image><Image url="@../../../images/Logo.png" /></image>
+                </ImageView>
+
+                <VBox prefHeight="237.0" prefWidth="260.0" spacing="12" style="-fx-padding:0 0 0 20;">
+                    <children>
+                        <Label fx:id="btnInicio" style="-fx-font-size: 20;" text="🏠 Início" />
+                        <Label style="-fx-font-size: 20;" text="📋 Produtos" textFill="#c74921" />
+                        <VBox spacing="6" style="-fx-padding:0 0 0 12;">
+                            <children>
+                                <Label fx:id="btnInsumos" style="-fx-font-size: 18;" text="—  Insumos" />
+                                <Label fx:id="btnVendaveis" style="-fx-font-size: 18;" text="—  Vendáveis" textFill="#c74921" />
+                            </children>
+                        </VBox>
+                        <Label fx:id="btnEstoque" style="-fx-font-size: 20;" text="📦 Estoque" />
+                  <Label fx:id="btnMenuCardapio" prefHeight="40.0" prefWidth="149.0" style="-fx-font-size: 20;" text="📋 Cardápio" textFill="#c74921">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                  </Label>
+                    </children>
+                </VBox>
+
+                <Region prefHeight="360.0" prefWidth="260.0" VBox.vgrow="ALWAYS" />
+
+                <VBox prefHeight="109.0" prefWidth="260.0" spacing="10" style="-fx-padding:0 0 20 20;">
+                    <children>
+                        <Label style="-fx-font-size: 20;" text="⚙ Configurações" />
+                        <Label fx:id="btnLogout" style="-fx-font-size: 20;" text="🚪  Sair" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+
+    <center>
+        <VBox spacing="24" style="-fx-background-color:#e7e7e7; -fx-padding:30;">
+            <children>
+                <Label style="-fx-font-size:28px; -fx-font-weight:bold;" text="Cadastro de vendáveis" />
+
+                <GridPane hgap="20" prefWidth="1100" vgap="16">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+
+                    <TextField fx:id="txtNome" prefHeight="50.0" prefWidth="550.0" promptText="Nome" GridPane.columnSpan="1" />
+                    <TextField fx:id="txtPrecoCusto" prefHeight="50.0" prefWidth="550.0" promptText="Preço de custo" GridPane.columnIndex="1" />
+                    <TextField fx:id="txtPrecoVenda" prefHeight="50.0" prefWidth="550.0" promptText="Preço de venda" GridPane.rowIndex="1" />
+               <TextField fx:id="txtQuantidade" prefHeight="50.0" prefWidth="550.0" promptText="Quantidade" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+
+                <TableView fx:id="tabelaVendaveis" prefHeight="618.0" prefWidth="1120.0">
+                    <columns>
+                        <TableColumn fx:id="colNome" prefWidth="250" text="Nome" />
+                        <TableColumn fx:id="colPrecoCusto" prefWidth="120" text="Preço Custo" />
+                        <TableColumn fx:id="colPrecoVenda" prefWidth="120" text="Preço Venda" />
+                        <TableColumn fx:id="colQuantidade" prefWidth="120" text="Quantidade" />
+                    </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+                </TableView>
+
+                <HBox alignment="CENTER" spacing="30">
+                    <Button fx:id="btnCriar" prefHeight="40" prefWidth="220" style="-fx-background-color:#c74921; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8;" text="Criar vendável" />
+                    <Button fx:id="btnAtualizar" prefHeight="40" prefWidth="220" style="-fx-background-color:#d85f2c; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8;" text="Atualizar" />
+                    <Button fx:id="btnExcluir" prefHeight="40" prefWidth="220" style="-fx-background-color:#751c00; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius:8;" text="Excluir" />
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
